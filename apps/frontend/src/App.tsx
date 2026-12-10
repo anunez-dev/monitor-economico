@@ -1,27 +1,47 @@
+
+import { useState } from 'react'
+
 import { HealthStatus } from './features/health/HealthStatus'
+import { IndicatorsOverview } from './features/indicators/IndicatorsOverview'
+import { Sidebar } from './components/layout/Sidebar'
 import './App.css'
 
 function App() {
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
+
   return (
-    <main className="dashboard">
-      <header className="dashboard__header">
-        <div>
-          <p className="eyebrow">MONITOR ECONÓMICO</p>
-          <h1>Panel de control</h1>
-          <p className="dashboard__description">
-            Plataforma de monitoreo y seguimiento de indicadores económicos.
-          </p>
-        </div>
-      </header>
+    <div
+      className={`app-layout ${
+        isSidebarCollapsed ? 'app-layout--sidebar-collapsed' : ''
+      }`}
+    >
+      <Sidebar
+        isCollapsed={isSidebarCollapsed}
+        onCollapse={() => setIsSidebarCollapsed(true)}
+        onExpand={() => setIsSidebarCollapsed(false)}
+      />
 
-      <section className="dashboard__content">
-        <HealthStatus />
-      </section>
+      <main className="dashboard">
+        <header className="dashboard__header">
+          <div>
+            <p className="eyebrow">MONITOR ECONÓMICO</p>
+            <h1>Panorama Económico</h1>
+            <p className="dashboard__description">
+              Indicadores económicos de Chile, evolución y seguimiento de variables clave.
+            </p>
+          </div>
+        </header>
 
-      <footer className="dashboard__footer">
-        Monitor Económico · Entorno de desarrollo
-      </footer>
-    </main>
+        <section className="dashboard__content">
+          <IndicatorsOverview />
+          <HealthStatus />
+        </section>
+
+        <footer className="dashboard__footer">
+          Monitor Económico · Entorno de desarrollo
+        </footer>
+      </main>
+    </div>
   )
 }
 
