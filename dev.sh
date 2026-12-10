@@ -158,7 +158,7 @@ start_applications() {
     if [[ -f "$ROOT_DIR/apps/api-litestar/pyproject.toml" ]]; then
         if ! start_service api "$ROOT_DIR/apps/api-litestar" \
             env PYTHONPATH=src uv run litestar --app main:app run \
-            --host 127.0.0.1 --port 8000; then
+            --host 127.0.0.1 --port 8000 --reload; then
             failed=1
         fi
     else
