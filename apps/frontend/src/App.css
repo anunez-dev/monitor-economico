@@ -1,0 +1,130 @@
+
+#root {
+  min-height: 100vh;
+}
+
+.dashboard {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 64px 0 32px;
+}
+
+.dashboard__header {
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.dashboard h1 {
+  margin: 12px 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+.dashboard__description {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.dashboard__content {
+  display: grid;
+  grid-template-columns: minmax(0, 420px);
+}
+
+.health-card {
+  padding: 28px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgb(15 23 42 / 5%);
+}
+
+.health-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.health-card h2 {
+  margin: 8px 0 0;
+  font-size: 1.25rem;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.status-indicator--checking {
+  background: #eab308;
+}
+
+.status-indicator--connected {
+  background: #16a34a;
+}
+
+.status-indicator--disconnected {
+  background: #dc2626;
+}
+
+.health-card__status {
+  margin: 28px 0;
+  font-weight: 600;
+}
+
+.health-card__details {
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.health-card__details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.875rem;
+}
+
+.health-card__details span {
+  color: #64748b;
+}
+
+.health-card__details strong {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.health-card__button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #0f172a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.health-card__button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.dashboard__footer {
+  margin-top: 64px;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding-top: 36px;
+  }
+}
